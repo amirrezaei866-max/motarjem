@@ -65,7 +65,9 @@ class MainActivity : ComponentActivity() {
     private fun dp(v:Int)= (v*resources.displayMetrics.density).toInt()
     private fun updateDirection() { direction.text=if(faToEn) "فارسی → انگلیسی" else "انگلیسی → فارسی" }
     private fun launchCamera() {
-        try { val dir=File(cacheDir,"camera").apply { mkdirs() }; val f=File.createTempFile("photo_", ".jpg",dir); cameraUri=FileProvider.getUriForFile(this,"$packageName.fileprovider",f); takePicture.launch(cameraUri) }
+        try { val dir=File(cacheDir,"camera").apply { mkdirs() }; val f=File.createTempFile("photo_", ".jpg",dir);
+val uri=FileProvider.getUriForFile(this,"$packageName.fileprovider",f); cameraUri=uri; takePicture.launch(uri)
+
         catch(e:Exception) { showStatus("باز کردن دوربین ناموفق بود: ${e.localizedMessage ?: "خطای نامشخص"}") }
     }
     private fun recognize(uri:Uri) {
