@@ -12,8 +12,18 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
       - uses: gradle/actions/setup-gradle@v4
+      - name: Fix filenames
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          for p in list(pathlib.Path('.').rglob('*')):
+              if p.is_file():
+                  clean = p.name.strip()
+                  if clean != p.name:
+                      p.rename(p.with_name(clean))
+                      print('renamed:', repr(p.name), '->', clean)
+          PY
       - name: Build
         run: gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
