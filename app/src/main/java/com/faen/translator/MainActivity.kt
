@@ -73,7 +73,7 @@ class MainActivity : ComponentActivity() {
         worker.execute { try {
             val bmp=decodeOriented(uri)
             val data=File(filesDir,"tesseract"); val td=File(data,"tessdata"); td.mkdirs()
-            for(lang in listOf("eng","fas")) { val out=File(td,"$lang.traineddata"); if(!out.exists()) { assets.open("tessdata/$lang.traineddata").use { input -> val tmp=File(td,"$lang.tmp"); tmp.outputStream().use { input.copyTo(it) }; if(!tmp.renameTo(out)) throw IllegalStateException("کپی مدل OCR ناموفق بود") } } }
+            for(lang in listOf("eng","fas")) { val out=File(td,"$lang.trainddata"); if(!out.exists()) { assets.open("tessdata/$lang.traineddata").use { input -> val tmp=File(td,"$lang.tmp"); tmp.outputStream().use { input.copyTo(it) }; if(!tmp.renameTo(out)) throw IllegalStateException("کپی مدل OCR ناموفق بود") } } }
             val api=TessBaseAPI(); try { val lang=if(faToEn) "fas+eng" else "eng+fas"; if(!api.init(data.absolutePath,lang)) throw IllegalStateException("راه‌اندازی OCR ناموفق بود"); api.setImage(bmp); val text=api.getUTF8Text()?.trim().orEmpty(); runOnUiThread { if(text.isEmpty()) showStatus("متنی در تصویر پیدا نشد؛ تصویر واضح‌تری انتخاب کنید.") else { source.setText(text); showStatus("تشخیص متن انجام شد؛ متن را بازبینی و سپس ترجمه کنید.") } } } finally { api.recycle(); bmp.recycle() }
         } catch(e:Exception) { runOnUiThread { showStatus("خطا در خواندن تصویر: ${e.localizedMessage ?: "فرمت پشتیبانی‌نشده"}") } } finally { runOnUiThread { setBusy(false) } } }
     }
