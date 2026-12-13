@@ -16,7 +16,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.FileProvider
 import androidx.exifinterface.media.ExifInterface
-import com.googlecode.tesseract4android.Tesseract
+import com.googlecode.tesseract4android.TessBaseAPI
 import org.json.JSONObject
 import java.io.File
 import java.net.HttpURLConnection
