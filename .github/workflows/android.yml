@@ -13,13 +13,19 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
+      - name: Download OCR models
+        run: |
+          mkdir -p app/src/main/assets/tessdata
+          curl -L -o app/src/main/assets/tessdata/fas.traineddata https://github.com/tesseract-ocr/tessdata_fast/raw/main/fas.traineddata
+          curl -L -o app/src/main/assets/tessdata/eng.traineddata https://github.com/tesseract-ocr/tessdata_fast/raw/main/eng.traineddata
+          ls -l app/src/main/assets/tessdata
       - name: Fix filenames
         run: |
           python3 - <<'PY'
           import pathlib
           for p in list(pathlib.Path('.').rglob('*')):
               if p.is_file():
-                  clean = p.name.strip()
+                  clean = p.name.strip().rstrip('.')
                   if clean != p.name:
                       p.rename(p.with_name(clean))
                       print('renamed:', repr(p.name), '->', clean)
